@@ -11,7 +11,7 @@ Nevertheless ESO is a good choice to distribute the keys to Kubernetes in order 
 
 With [AGE](https://github.com/FiloSottile/age) & [Mozilla Sops](https://github.com/getsops/sops) you are able to maintain your secret files secure in git.
 
-But how to provide them to ESO. This is where eso-sops-server came in to play.
+But how to provide them to ESO. This is where eso-sops-server come in to play.
 
 
 The other backends are experiments, although I read in ESO issues that there is a unsatisfied need for such a s3 backed secrets as well.
@@ -35,14 +35,17 @@ The private (age) key of each user is configured on the server and mapped to the
 
 ## Installation
 
-TODO
+A simple helm chart for installation is provided in subfolder helm.
+
+Config Map and Secrets has to provided beforehand.
+
 
 
 ## Configuration
 
 Configuration can be done by environment variables pointing to FILES
 
-## Environment variables
+### Environment variables
 
 | Variable      | Content      |
 | ------------- | ------------- |
@@ -54,11 +57,11 @@ Configuration can be done by environment variables pointing to FILES
 | ORAS_TOKEN_FILE | Path file containing OCI access token  |
 
 
-## Files
+### Files
 
 You can find sample config files below as refrence                
 
-### Main config file (CONFIG_FILE)
+#### Main config file (CONFIG_FILE)
 ```
 # List of git repos containing secrets filesystem
 repos:
@@ -89,7 +92,7 @@ checkout_dir: /workdir
 ```
 
 
-### User config file (USERS_FILE)
+#### User config file (USERS_FILE)
 
 ```
 users:
@@ -106,7 +109,7 @@ users:
      - invalid
 ```
 
-### GIT config (GIT_CREDS_FILE)
+#### GIT config (GIT_CREDS_FILE)
 
 ```
 profiles:
@@ -114,3 +117,7 @@ profiles:
     git_user: "githubuser"
     git_token: "pat"
 ```
+
+# Usage
+
+You can find a sample for a configuration auf an Webhook Secret Store in helm/eso-sample
